@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 8 Science Exhibition – AI Face & Age Recognition</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    background-attachment:fixed;
+    color:#000;
+    min-height:100vh;
+}
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:linear-gradient(135deg,#1a3a4a,#2c5364);
+    padding:15px;
+    z-index:1000;
+}
+
+.navbar ul{
+    display:flex;
+    gap:10px;
+    list-style:none;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.navbar button{
+    background:rgba(255,255,255,0.15);
+    color:white;
+    border:1px solid rgba(255,255,255,0.3);
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.navbar button.active{
+    background:#2563eb;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:110px 20px 40px;
+}
+
+.section{
+    display:none;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    margin-bottom:30px;
+}
+
+.section.active{
+    display:block;
+}
+
+h1,h2{
+    color:#1e40af;
+    margin-bottom:15px;
+}
+
+p{
+    line-height:1.8;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#e0f2fe;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#cbd5e1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><button class="tab active" onclick="showSection('home')">Home</button></li>
+    <li><button class="tab" onclick="showSection('materials')">Materials</button></li>
+    <li><button class="tab" onclick="showSection('working')">Working</button></li>
+    <li><button class="tab" onclick="showSection('problem')">Problems</button></li>
+</ul>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home" class="section active">
+    <h1>Class 8 Science Exhibition Project</h1>
+    <h2>AI-Based Face & Age Recognition System</h2>
+    <p><i>Created by: Sanjiv B</i></p>
+    <p>
+        This project demonstrates how Artificial Intelligence can detect human faces
+        and predict age groups using computer vision and machine learning.
+    </p>
+</section>
+
+<!-- MATERIALS -->
+<section id="materials" class="section">
+    <h2>Materials Required</h2>
+    <div class="card-grid">
+        <div class="card">💻 Computer / Laptop</div>
+        <div class="card">📷 Camera / Webcam</div>
+        <div class="card">🌐 Internet Connection</div>
+        <div class="card">🤖 AI Model</div>
+    </div>
+</section>
+
+<!-- WORKING -->
+<section id="working" class="section">
+    <h2>Working Principle</h2>
+    <p>
+        The camera captures a human face, which is then processed by an AI model.
+        The system detects facial features and estimates the age range using trained data.
+    </p>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="section">
+    <h2>Problems & Solutions</h2>
+    <p><b>Problem:</b> Poor lighting may reduce accuracy.</p>
+    <p><b>Solution:</b> Use proper lighting and high-quality camera.</p>
+</section>
+
+</div>
+
+<footer>
+© 2026 Science Exhibition Project
+</footer>
+
+<script>
+function showSection(id){
+    document.querySelectorAll('.section').forEach(sec=>{
+        sec.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.tab').forEach(btn=>{
+        btn.classList.remove('active');
+    });
+
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
